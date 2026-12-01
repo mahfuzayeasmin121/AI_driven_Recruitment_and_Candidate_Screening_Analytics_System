@@ -1,7 +1,7 @@
 import "dotenv/config";
 
+import bcrypt from "bcryptjs";
 import { db } from "../src/lib/db.js";
-import { hashPassword } from "../src/lib/auth.js";
 import { users } from "../src/lib/schema.js";
 
 const demoUsers = [
@@ -23,7 +23,7 @@ async function seedDemoUsers() {
   const values = await Promise.all(
     demoUsers.map(async ({ password, ...user }) => ({
       ...user,
-      passwordHash: await hashPassword(password),
+      passwordHash: await bcrypt.hash(password, 10),
     })),
   );
 
