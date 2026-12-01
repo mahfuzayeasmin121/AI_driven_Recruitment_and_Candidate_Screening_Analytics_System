@@ -1,9 +1,19 @@
 import "dotenv/config";
 
 import { db } from "../src/lib/db.js";
-import { jobs } from "../src/lib/schema.js";
+import { jobs, users } from "../src/lib/schema.js";
+import { eq } from "drizzle-orm";
 
 async function seedJobs() {
+  const [recruiter] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.email, "demo.admin@example.com"));
+
+  if (!recruiter) {
+    throw new Error("Run npm run seed:demo-users before seeding jobs.");
+  }
+
   const data = [
     {
       title: "Next.js Developer",
@@ -177,7 +187,7 @@ async function seedJobs() {
     },
   ].map((job) => ({
     ...job,
-    createdBy: 4,
+    createdBy: recruiter.id,
     status: "PUBLISHED",
     publishedAt: new Date(),
   }));
