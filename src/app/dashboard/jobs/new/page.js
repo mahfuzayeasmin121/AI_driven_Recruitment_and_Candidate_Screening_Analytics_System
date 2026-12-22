@@ -34,7 +34,7 @@ export default function CreateJobPage() {
   const {
     register,
     handleSubmit,
-    watch,
+    getValues,
     setValue,
     reset,
     formState: { errors },
@@ -71,9 +71,9 @@ export default function CreateJobPage() {
 
     const res = await generateContentAction({
       type: aiModal.type,
-      title: watch("title"),
-      companyName: watch("companyName"),
-      description: watch("description"),
+      title: getValues("title"),
+      companyName: getValues("companyName"),
+      description: getValues("description"),
       prompt: modalPrompt,
     });
 
@@ -150,7 +150,7 @@ export default function CreateJobPage() {
               type="button"
               variant="ghost"
               onClick={() => {
-                setModalPrompt(watch("description"));
+                setModalPrompt(getValues("description"));
                 setGeneratedText("");
 
                 setAiModal({
@@ -182,7 +182,7 @@ export default function CreateJobPage() {
               type="button"
               variant="ghost"
               onClick={() => {
-                setModalPrompt(watch("requirements"));
+                setModalPrompt(getValues("requirements"));
                 setGeneratedText("");
 
                 setAiModal({

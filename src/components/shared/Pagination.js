@@ -7,9 +7,8 @@ import { useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function Pagination({ page, totalPages }) {
-  if (totalPages <= 1) return null;
-
   const searchParams = useSearchParams();
+  if (totalPages <= 1) return null;
 
   const createPageLink = (newPage) => {
     const params = new URLSearchParams(searchParams);

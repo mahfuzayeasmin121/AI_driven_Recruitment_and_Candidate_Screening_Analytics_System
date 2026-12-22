@@ -1,22 +1,12 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { GeistSans as geistSans } from "geist/font/sans";
+import { GeistMono as geistMono } from "geist/font/mono";
 
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
-import { EdgeStoreProvider } from "@/lib/edgestore";
 import Navbar from "@/components/Navbar";
-import { getAuthTokenFromCookies, getCurrentUser } from "@/lib/auth";
+import { getCurrentUser } from "@/lib/auth";
 import Footer from "@/components/Footer";
 import AiChat from "@/components/ai-chat/AiChat";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata = {
   title: "HireFlow - Recruiter System",
@@ -38,9 +28,9 @@ export default async function RootLayout({ children }) {
       <body className="min-h-full bg-slate-100 text-slate-950">
         <Navbar isAuthenticated={isAuthenticated} isAdmin={isAdmin} />
         <main>
-          <AiChat />
+          {process.env.GROQ_API_KEY && <AiChat />}
           <Toaster position="top-center" />
-          <EdgeStoreProvider>{children}</EdgeStoreProvider>
+          {children}
         </main>
         <Footer />
       </body>

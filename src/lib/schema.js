@@ -181,3 +181,14 @@ export const aiEvaluations = pgTable("ai_evaluations", {
 
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
+
+export const sandboxPayments = pgTable("sandbox_payments", {
+  id: varchar("id", { length: 30 }).primaryKey(),
+  recruiterId: integer("recruiter_id")
+    .references(() => users.id, { onDelete: "cascade" })
+    .notNull(),
+  amountBdt: integer("amount_bdt").notNull(),
+  status: text("status").default("pending").notNull(),
+  validationId: text("validation_id").unique(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});

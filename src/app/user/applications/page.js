@@ -22,7 +22,7 @@ export default async function UserApplicationsPage() {
         </h1>
 
         <p className="mt-2 text-slate-500">
-          Track the progress of every job you've applied for.
+          Track the progress of your job applications.
         </p>
       </div>
 

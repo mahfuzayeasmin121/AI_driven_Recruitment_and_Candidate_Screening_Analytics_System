@@ -1,7 +1,9 @@
 import { AIMessage, ToolMessage } from "@langchain/core/messages";
-import { agent } from "@/lib/ai/agent";
+
 
 export async function POST(req) {
+  if (!process.env.GROQ_API_KEY) return Response.json({ message: "Chat is unavailable." }, { status: 503 });
+  const { agent } = await import("@/lib/ai/agent");
   const { messages } = await req.json();
 
   const response = await agent.invoke({

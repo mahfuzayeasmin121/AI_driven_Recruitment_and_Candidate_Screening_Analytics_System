@@ -1,3 +1,4 @@
+import { EdgeStoreProvider } from "@/lib/edgestore";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -101,7 +102,15 @@ export default async function JobDetailsPage({ params }) {
             </div>
 
             {isAuthenticated ? (
-              <ApplyForm jobId={job.id} alreadyApplied={job.alreadyApplied} />
+              process.env.EDGE_STORE_ACCESS_KEY && process.env.EDGE_STORE_SECRET_KEY ? (
+                <EdgeStoreProvider>
+                  <ApplyForm jobId={job.id} alreadyApplied={job.alreadyApplied} />
+                </EdgeStoreProvider>
+              ) : (
+                <p className="mt-6 rounded-xl bg-amber-50 p-4 text-amber-900">
+                  Résumé uploads are currently unavailable. Please try again later.
+                </p>
+              )
             ) : (
               <div className="mt-6 rounded-2xl border border-slate-200  p-6 text-center">
                 <h3 className="text-lg font-semibold text-slate-900">
